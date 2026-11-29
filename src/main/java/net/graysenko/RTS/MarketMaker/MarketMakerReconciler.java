@@ -14,7 +14,7 @@ import java.util.stream.Collectors;
 public class MarketMakerReconciler {
 
     public ReconsileResult reconcile(List<BotOrderSpec> targetOrders, List<FullBotOrderSpec> currentOrders){
-        if (targetOrders.isEmpty() || currentOrders.isEmpty())
+        if (targetOrders == null || currentOrders == null)
             throw new IllegalStateException("BotOrders or FullBotOrders list is null!");
 
         Set<LevelKey> targetKeys = targetOrders.stream().map(LevelKey::of).collect(Collectors.toSet());
