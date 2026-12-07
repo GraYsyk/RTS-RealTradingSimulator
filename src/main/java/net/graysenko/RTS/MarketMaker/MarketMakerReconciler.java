@@ -1,7 +1,7 @@
 package net.graysenko.RTS.MarketMaker;
 
-import net.graysenko.RTS.MarketMaker.Records.BotOrderSpec;
-import net.graysenko.RTS.MarketMaker.Records.FullBotOrderSpec;
+import net.graysenko.RTS.MarketMaker.Records.BotRelated.Order.BotOrderSpec;
+import net.graysenko.RTS.MarketMaker.Records.BotRelated.Order.FullBotOrderSpec;
 import net.graysenko.RTS.MarketMaker.Records.LevelKey;
 import net.graysenko.RTS.MarketMaker.Records.ReconsileResult;
 

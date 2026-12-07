@@ -1,5 +1,8 @@
 package net.graysenko.RTS.PersistentTests;
 
+import net.graysenko.RTS.MarketMaker.Services.BotAccountService;
+import net.graysenko.RTS.MarketMaker.Utils.BotInitializer;
+import net.graysenko.RTS.MarketMakerTests.Util.FakePriceProvider;
 import net.graysenko.RTS.Persistent.Entities.Asset;
 import net.graysenko.RTS.Persistent.Entities.OrderEntity;
 import net.graysenko.RTS.Persistent.Entities.User;
@@ -19,6 +22,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
+import org.springframework.test.context.ActiveProfiles;
 
 import java.math.BigDecimal;
 import java.util.Optional;
@@ -26,6 +30,7 @@ import java.util.concurrent.atomic.AtomicLong;
 
 @SpringBootTest
 @Import(PostgreTestConfig.class)
+@ActiveProfiles("test")
 public abstract class AbstractPersistentConfigurationHelper {
 
     @Autowired
@@ -46,6 +51,12 @@ public abstract class AbstractPersistentConfigurationHelper {
     protected AssetService assetService;
     @Autowired
     protected MatchingEngineRegistry matchingEngineRegistry;
+    @Autowired
+    protected FakePriceProvider fakePriceProvider;
+    @Autowired
+    protected BotAccountService botAccountService;
+    @Autowired
+    protected BotInitializer botInitializer;
 
     private static final String ALPHABET = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
     private static final int BASE = ALPHABET.length();
@@ -57,6 +68,7 @@ public abstract class AbstractPersistentConfigurationHelper {
     @BeforeEach
     public void setup() {
         pointsAsset = assetService.findAssetBySymbol("POINTS");
+        fakePriceProvider.reset();
     }
 
     //Base62 encoding

@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 @Service
 @RequiredArgsConstructor(onConstructor = @__(@Autowired))
 public class AssetService {
+
     private final AssetRepository assetRepository;
 
     public Asset findById(Long id) {
@@ -17,5 +18,9 @@ public class AssetService {
 
     public Asset findAssetBySymbol(String symbol) {
         return assetRepository.findBySymbol(symbol).orElse(null);
+    }
+
+    public Asset getDefaultAsset() {
+        return findAssetBySymbol("POINTS");
     }
 }
