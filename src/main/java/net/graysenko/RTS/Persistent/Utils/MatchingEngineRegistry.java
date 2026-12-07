@@ -20,6 +20,7 @@ import java.util.List;
 import java.util.concurrent.ConcurrentHashMap;
 
 @Component
+@org.springframework.core.annotation.Order(1)
 @AllArgsConstructor(onConstructor = @__(@Autowired))
 public class MatchingEngineRegistry implements CommandLineRunner {
 

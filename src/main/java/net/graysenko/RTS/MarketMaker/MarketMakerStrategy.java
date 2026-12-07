@@ -1,7 +1,7 @@
 package net.graysenko.RTS.MarketMaker;
 
-import net.graysenko.RTS.MarketMaker.Records.BotOrderSpec;
-import net.graysenko.RTS.MarketMaker.Records.MarketMakerSettings;
+import net.graysenko.RTS.MarketMaker.Records.BotRelated.Order.BotOrderSpec;
+import net.graysenko.RTS.MarketMaker.Records.Config.MarketMakerSettings;
 import net.graysenko.RTS.MatchingEngine.Enums.Side;
 
 import java.math.BigDecimal;
@@ -32,6 +32,7 @@ public class MarketMakerStrategy {
             BigDecimal buyPrice = buyStart.subtract(g.multiply(BigDecimal.valueOf(i)));
 
             //TODO: Add random order quantity and custom price for each order
+
             BotOrderSpec sellOrder = new BotOrderSpec(Side.SELL, sellPrice, settings.quantity());
             sellList.add(sellOrder);
 

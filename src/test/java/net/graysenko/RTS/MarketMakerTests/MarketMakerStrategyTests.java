@@ -1,8 +1,8 @@
 package net.graysenko.RTS.MarketMakerTests;
 
 import net.graysenko.RTS.MarketMaker.MarketMakerStrategy;
-import net.graysenko.RTS.MarketMaker.Records.BotOrderSpec;
-import net.graysenko.RTS.MarketMaker.Records.MarketMakerSettings;
+import net.graysenko.RTS.MarketMaker.Records.BotRelated.Order.BotOrderSpec;
+import net.graysenko.RTS.MarketMaker.Records.Config.MarketMakerSettings;
 import net.graysenko.RTS.MatchingEngine.Enums.Side;
 import org.junit.jupiter.api.Test;
 
