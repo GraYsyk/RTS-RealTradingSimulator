@@ -8,7 +8,7 @@ import java.util.concurrent.atomic.AtomicReference;
 
 public class FakePriceProvider implements PriceProvider {
 
-    AtomicReference<BigDecimal> price = new AtomicReference<>();
+    private final AtomicReference<BigDecimal> price = new AtomicReference<>(new BigDecimal("50000"));
 
     @Override
     public Optional<BigDecimal> getPriceForAsset(String symbol) {
