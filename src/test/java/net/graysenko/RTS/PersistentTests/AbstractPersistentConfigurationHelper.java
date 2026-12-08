@@ -1,5 +1,6 @@
 package net.graysenko.RTS.PersistentTests;
 
+import net.graysenko.RTS.MarketMaker.Records.Config.BotProperties;
 import net.graysenko.RTS.MarketMaker.Services.BotAccountService;
 import net.graysenko.RTS.MarketMaker.Utils.BotInitializer;
 import net.graysenko.RTS.MarketMakerTests.Util.FakePriceProvider;
@@ -25,6 +26,7 @@ import org.springframework.context.annotation.Import;
 import org.springframework.test.context.ActiveProfiles;
 
 import java.math.BigDecimal;
+import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicLong;
 
@@ -57,6 +59,8 @@ public abstract class AbstractPersistentConfigurationHelper {
     protected BotAccountService botAccountService;
     @Autowired
     protected BotInitializer botInitializer;
+    @Autowired
+    protected BotProperties botProperties;
 
     private static final String ALPHABET = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
     private static final int BASE = ALPHABET.length();
@@ -113,6 +117,13 @@ public abstract class AbstractPersistentConfigurationHelper {
         matchingEngineRegistry.rebuildEngine(asset.getId());
 
         return asset;
+    }
+
+
+    protected void setupBotsForTestAsset(Asset asset) {
+        botAccountService.createMarketBots(
+                botAccountService.ensureExistingBotPairs(List.of(asset))
+                , botAccountService.getPricesForAssets(List.of(asset)));
     }
 
     protected OrderEntity fetchFreshOrderEntity(OrderEntity orderEntity) {
