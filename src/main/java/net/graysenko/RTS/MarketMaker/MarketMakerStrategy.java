@@ -3,6 +3,7 @@ package net.graysenko.RTS.MarketMaker;
 import net.graysenko.RTS.MarketMaker.Records.BotRelated.Order.BotOrderSpec;
 import net.graysenko.RTS.MarketMaker.Records.Config.MarketMakerSettings;
 import net.graysenko.RTS.MatchingEngine.Enums.Side;
+import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -11,6 +12,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Stream;
 
+@Component
 public class MarketMakerStrategy {
 
     private static final BigDecimal HUNDRED = new BigDecimal("100");

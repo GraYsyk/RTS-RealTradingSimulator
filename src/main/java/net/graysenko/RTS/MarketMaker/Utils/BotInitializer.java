@@ -44,15 +44,9 @@ public class BotInitializer implements CommandLineRunner {
     private List<Asset> getCurrentAssets(List<String> symbols) {
         List<Asset> result = new ArrayList<>();
         for (String symbol: symbols) {
-            Asset asset = assetService.findAssetBySymbol(symbol);
-
+            Asset asset = assetService.findApprovedAsset(symbol);
             if (asset == null) {
-                log.warn("BotInitializer: Required BOT asset with symbol {}, was not found! Please check required assets status!"
-                        , symbol);
-                continue;
-            } else if(!asset.getStatus().equals(AssetStatus.APPROVED)){
-                log.warn("BotInitializer: Required BOT asset with symbol {}, isn't approved. Please check required assets status!"
-                        , symbol);
+                log.warn("BotInitializer: Asset {} not found or not approved! Please check your Assets Status. Skipping...", symbol);
                 continue;
             }
             result.add(asset);

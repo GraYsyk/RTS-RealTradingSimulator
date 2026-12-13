@@ -18,6 +18,8 @@ public record BotProperties(
 
         @NotNull @DurationMin(seconds = 1)
         Duration interval,
+        @NotNull @DurationMin(minutes = 1)
+        Duration refillInterval,
         @NotEmpty
         List<String> symbols,
 
@@ -31,4 +33,6 @@ public record BotProperties(
         BigDecimal quantity,
         @Positive @NotNull
         BigDecimal pointsBalance
-) {}
+) {
+        public MarketMakerSettings toSettings() {return new MarketMakerSettings(levels, gridStepPercent, zonePercent, quantity);}
+}

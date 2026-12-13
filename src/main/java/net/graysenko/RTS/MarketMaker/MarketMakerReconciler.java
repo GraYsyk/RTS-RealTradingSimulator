@@ -4,6 +4,7 @@ import net.graysenko.RTS.MarketMaker.Records.BotRelated.Order.BotOrderSpec;
 import net.graysenko.RTS.MarketMaker.Records.BotRelated.Order.FullBotOrderSpec;
 import net.graysenko.RTS.MarketMaker.Records.LevelKey;
 import net.graysenko.RTS.MarketMaker.Records.ReconsileResult;
+import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -11,6 +12,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+@Component
 public class MarketMakerReconciler {
 
     public ReconsileResult reconcile(List<BotOrderSpec> targetOrders, List<FullBotOrderSpec> currentOrders){

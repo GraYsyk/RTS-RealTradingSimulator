@@ -1,6 +1,7 @@
-package net.graysenko.RTS.MarketMaker;
+package net.graysenko.RTS.MarketMaker.Providers;
 
 import lombok.extern.slf4j.Slf4j;
+import net.graysenko.RTS.MarketMaker.PriceProvider;
 import net.graysenko.RTS.MarketMaker.Records.PriceResponse;
 import org.springframework.http.client.SimpleClientHttpRequestFactory;
 import org.springframework.stereotype.Component;

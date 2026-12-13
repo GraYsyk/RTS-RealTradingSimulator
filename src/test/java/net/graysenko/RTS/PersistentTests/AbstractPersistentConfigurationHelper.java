@@ -1,5 +1,8 @@
 package net.graysenko.RTS.PersistentTests;
 
+import net.graysenko.RTS.MarketMaker.MarketMakerBot;
+import net.graysenko.RTS.MarketMaker.MarketMakerReconciler;
+import net.graysenko.RTS.MarketMaker.MarketMakerStrategy;
 import net.graysenko.RTS.MarketMaker.Records.Config.BotProperties;
 import net.graysenko.RTS.MarketMaker.Services.BotAccountService;
 import net.graysenko.RTS.MarketMaker.Utils.BotInitializer;
@@ -61,6 +64,10 @@ public abstract class AbstractPersistentConfigurationHelper {
     protected BotInitializer botInitializer;
     @Autowired
     protected BotProperties botProperties;
+    @Autowired
+    protected MarketMakerStrategy strategy;
+    @Autowired
+    protected MarketMakerReconciler reconciler;
 
     private static final String ALPHABET = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
     private static final int BASE = ALPHABET.length();
@@ -73,6 +80,19 @@ public abstract class AbstractPersistentConfigurationHelper {
     public void setup() {
         pointsAsset = assetService.findAssetBySymbol("POINTS");
         fakePriceProvider.reset();
+
+        MarketMakerBot marketBot = new MarketMakerBot(
+                botProperties,
+                fakePriceProvider,
+                strategy,
+                reconciler,
+                orderRepository,
+                orderService,
+                userService,
+                assetService
+        );
+        Asset botTradeAsset = setupTestingAsset();
+        setupBotsForTestAsset(botTradeAsset);
     }
 
     //Base62 encoding
@@ -107,7 +127,7 @@ public abstract class AbstractPersistentConfigurationHelper {
     protected Asset setupTestingAsset(){
         Asset asset = new Asset(
                 null,
-                getUniqueString(),
+                "test-" + COUNTER.getAndIncrement(),
                 getUniqueString(),
                 CurrencyType.CRYPTO,
                 null
